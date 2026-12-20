@@ -4,7 +4,7 @@
 
 Hasad tracks what you eat against your calorie and macro targets, knows what food you already have at home, plans your week around it, and keeps an eye on what you spend. AI helps with planning and logging, but the app itself checks every number the AI suggests. It starts with English and Arabic, and with Egyptian dishes and prices; more languages and more countries' dishes come after launch.
 
-> **Status:** in development, iOS first. Phases 0 to 7 of a 9-phase plan are done; Phase 8 (a paid tier, Android and a web app) is in progress. The code is in a private repository; I'm glad to give interviewers read access or walk through it on a call ([contact](#contact)).
+> **Status:** in development, iOS first. Phases 0 to 8 of a 9-phase plan are done; Phase 9 (Launch) is in progress: its plan was added on 20 December 2026 and the work starts next. Everything so far was built and tested on simulators, an emulator and a browser, with sample AI answers and test money only. The code is in a private repository; I'm glad to give interviewers read access or walk through it on a call ([contact](#contact)).
 
 <table>
   <tr>
@@ -39,13 +39,13 @@ Hasad tracks what you eat against your calorie and macro targets, knows what foo
 
 | | |
 |---|---|
-| Platform | Flutter (iOS first; Android and a web app being built now, Windows after launch, all from the same codebase) |
+| Platform | Flutter (iOS first; an Android app, tested on the emulator, and a web app, tested in the browser, are built; Windows after launch; all from the same codebase) |
 | Backend | Supabase: Postgres with row-level security, auth, and a TypeScript (Deno) edge function as the AI gateway |
 | Local data | Drift (SQLite), offline first; the account is optional and only adds backup and sync |
-| Languages | English and Arabic so far (every screen mirrors right to left in Arabic), built so a new language is mostly a new translation file; light and dark themes |
+| Languages | English and Arabic so far (2,041 strings in each; every screen mirrors right to left in Arabic), built so a new language is mostly a new translation file; light and dark themes |
 | Countries | Egypt first: its home dishes, and money in Egyptian pounds. Every amount is stored with its currency, from data, so more countries and their dishes can follow after launch |
-| Tests | 4,400+ Flutter tests, 147 gateway tests and a 603-check access-rule test, run in CI on every push |
-| Pace | 476 commits from 15 Oct to 3 Dec 2026, in phases with written "done when" checks |
+| Tests | 5,279 Flutter tests, 278 gateway tests and a 634-check access-rule test (0 problems), run in CI on every code push |
+| Pace | 634 commits from 15 Oct to 20 Dec 2026, in phases with written "done when" checks |
 
 ## What it does (built so far)
 
@@ -59,13 +59,16 @@ Hasad tracks what you eat against your calorie and macro targets, knows what foo
 - **Apple Health:** your weight comes in from Health, and what you log (and the weights you type) goes out to it, never written twice. A weight read from Health stays on the phone: it never reaches Hasad's online copy or AI, and changes nothing by itself.
 - **Widgets:** calories left as a ring and your next meal, on the Home Screen and the Lock Screen, in both languages.
 - **A shared household:** up to six adults share the kitchen and the shopping list, joined with a one-time code that works for 48 hours. Each phone adds only the ingredients its own plan needs; everyone's targets, logs and plan stay their own.
+- **Hasad Plus (a paid tier):** one paid tier with a monthly and a yearly plan and a 7-day free trial, bought through RevenueCat. It is built and tested with RevenueCat's Test Store and test money only: no real purchase has happened. Hasad's server, not the app, decides each person's tier and limits; with no record, a person counts as free. Subscribing needs an account (adults only), and the allergy and halal filters, barcode scanning and the kitchen list stay free for good.
+- **Android:** the same app on the Android emulator, with Hasad's own Kotlin and no extra package: a share sheet that takes links and text only, Home Screen widgets, and Health Connect (weight comes in, what you log goes out, never written twice, never leaving the phone).
+- **A web app:** runs in the browser, works signed out, keeps working offline once it is open, and sells nothing. Parts a platform lacks (such as Health or the widgets on the web) say so calmly and never block anything else.
 - **Smart targets:** targets worked out from the profile. Rebalancing after a big meal, a weekly check-in and adaptive targets all follow plain rules inside fixed safety limits.
 - **Food rules:** allergy, halal and diet filters enforced in code everywhere, with tests for every allergen.
 - **Taste:** thumbs up or down on foods and recipes, which reorders suggestions.
 - **Nutrients:** a fibre card and gentle iron and calcium notes.
 - **Ramadan fasting mode:** suhoor and iftar planning. It's built but switched off until launch.
 
-**Next:** a paid tier (Hasad Plus), Android and a web app (Phase 8, in progress); launch (9). Windows and an Apple Watch app come after launch.
+**Next:** launch (Phase 9, in progress): Apple and Google accounts, testing on real phones, outside testers, real AI and publishing. Real purchases, real phones, real AI and the stores all come in Phase 9; none of it exists yet. Windows and an Apple Watch app come after launch.
 
 ## Engineering highlights
 
@@ -121,13 +124,13 @@ During development the gateway answers from saved test answers instead of a paid
 - **Access rules:** every online table has row-level security, and an automated check signs in as two test accounts to prove neither can reach the other's rows.
 
 ### Built for many languages and countries
-- **Languages:** no text is hard-coded. Every text goes through translation files, English and Arabic so far (about 1,800 strings each), and layouts use start and end, so right-to-left languages are a full mirror. A new language is mostly a new file.
+- **Languages:** no text is hard-coded. Every text goes through translation files, English and Arabic so far (2,041 strings each), and layouts use start and end, so right-to-left languages are a full mirror. A new language is mostly a new file.
 - **Countries:** the food list and its dishes come from data files, not code, and the country is a setting. Egypt is the first; a project rule keeps the currency, prices and dish list replaceable, so more countries can follow.
 - **Design system:** colours, type and spacing come only from design tokens.
 - **Accessibility:** tests check tap targets of at least 44 px, text scaling up to 2x and right-to-left layout across the app's screens.
 
 ### Ready for more platforms
-Camera, notifications, speech, sharing, links, Apple Health and widgets sit behind interfaces in one folder, with "not available" versions. Feature code never touches a platform API directly, and import-boundary tests enforce it. Android and a web app are being built on these interfaces now.
+Camera, notifications, speech, sharing, links, Apple Health and widgets sit behind interfaces in one folder, with "not available" versions. Feature code never touches a platform API directly, and import-boundary tests enforce it. The Android app and the web app are built on these interfaces, each with its own "not available" parts.
 
 ```mermaid
 flowchart LR
@@ -148,7 +151,7 @@ flowchart LR
 Hasad is a solo project built with **Claude Code**, Anthropic's AI coding agent, as my pair programmer. I own the product and the decisions; the agent writes most of the code, inside rules I set and checks that run on every change.
 
 - **Specs first.** Each feature has a product page with its behaviour and open questions. There's a phased plan with "done when" checks, and every decision is logged with the date and the reason.
-- **Design before code.** No screen is built without an approved preview: 421 preview boards so far, covering English and Arabic, light and dark.
+- **Design before code.** No screen is built without an approved preview: 482 preview boards so far, covering English and Arabic, light and dark.
 - **Guardrails as code.** A project rules file sets 24 hard rules, for example: design tokens only, no hard-coded text, every paid feature behind an entitlements check, platform code behind interfaces, and AI numbers checked by code. Tests and import-boundary checks enforce them, and CI runs format, analyze and all tests on every push.
 - **Small, verified slices.** Each phase is cut into slices. The cycle per slice is preview, approval, build, tests, commit and push, then a hand-over note. A coordinating agent session plans each phase and starts a separate session per slice, so work stays focused and reviewable.
 - **Human decisions.** Scope, trade-offs, privacy choices, limits and cost ceilings are mine, made from options with written recommendations. For example: no paid AI during development, photos never stored, and a $2 a month AI ceiling per person.
@@ -167,8 +170,8 @@ What this shows: turning an idea into specifications, directing an AI agent safe
 | 5 | Local prices, shopping list, budget swaps | Done |
 | 6 | Recipe import from cooking reels and videos | Done |
 | 7 | Apple Health, widgets, shared households | Done |
-| 8 | A paid tier (Hasad Plus), Android, a web app | In progress |
-| 9 | Launch: TestFlight, real devices, reviews, live AI, App Store and Google Play | Planned |
+| 8 | A paid tier (Hasad Plus), Android, a web app | Done |
+| 9 | Launch: TestFlight, real devices, reviews, live AI, App Store and Google Play | In progress |
 | After launch | More languages, more countries with their own dishes and prices, Windows, and an Apple Watch app | Planned |
 
 ## Contact
