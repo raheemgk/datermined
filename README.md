@@ -177,6 +177,6 @@ What this shows: turning an idea into specifications, directing an AI agent safe
 ## Contact
 
 **Raheem Koueider**, full-stack and mobile developer
-[LinkedIn](https://www.linkedin.com/in/raheem-koueider) · raheem.koueider@gmail.com · [GitHub](https://github.com/raheemgk)
+[Website and CV](https://raheemgk.github.io) · [LinkedIn](https://www.linkedin.com/in/raheem-koueider) · raheem.koueider@gmail.com · [GitHub](https://github.com/raheemgk)
 
 Code walkthroughs and read access to the private repository are available on request.
