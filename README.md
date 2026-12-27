@@ -1,8 +1,8 @@
-# Hasad (حصاد)
+# Datermined
 
 **A nutrition, meal-planning and food-budget app made for many languages and many countries' home cooking.**
 
-Hasad tracks what you eat against your calorie and macro targets, knows what food you already have at home, plans your week around it, and keeps an eye on what you spend. AI helps with planning and logging, but the app itself checks every number the AI suggests. It starts with English and Arabic, and with Egyptian dishes and prices; more languages and more countries' dishes come after launch.
+Datermined tracks what you eat against your calorie and macro targets, knows what food you already have at home, plans your week around it, and keeps an eye on what you spend. AI helps with planning and logging, but the app itself checks every number the AI suggests. It starts with English and Arabic, and with Egyptian dishes and prices; more languages and more countries' dishes come after launch.
 
 > **Status:** in development, iOS first. Phases 0 to 8 of a 9-phase plan are done; Phase 9 (Launch) is in progress: its plan was added on 20 December 2026 and the work starts next. Everything so far was built and tested on simulators, an emulator and a browser, with sample AI answers and test money only. The code is in a private repository; I'm glad to give interviewers read access or walk through it on a call ([contact](#contact)).
 
@@ -49,18 +49,18 @@ Hasad tracks what you eat against your calorie and macro targets, knows what foo
 
 ## What it does (built so far)
 
-- **Logging:** search, recents and quick picks; barcode lookup (Hasad's own list, then Open Food Facts); describe a meal in words, typed or spoken; or take a photo of the meal. Either way, you check the foods it found before anything is logged.
+- **Logging:** search, recents and quick picks; barcode lookup (Datermined's own list, then Open Food Facts); describe a meal in words, typed or spoken; or take a photo of the meal. Either way, you check the foods it found before anything is logged.
 - **Photos:** log a meal from a photo, check a restaurant menu or a delivery dish against what's left of your day (up to two best fits, picked by code), or add several kitchen foods from one photo of your fridge. Every answer is labelled as an estimate with a confidence word, easy to correct, and **photos are never stored**.
 - **Today:** calories and macros left, a 7-day chart, today's food budget, and what's planned next.
 - **Kitchen:** the food you have at home, with expiry dates, "use first" and reminders. It shows meals you can make now, and meals missing only one or two items.
 - **Planning:** a Monday-to-Sunday planner, by hand or with AI Auto-plan and Swap. Also cooking mode with timers, and leftovers and meal prep.
 - **Shopping and budget:** your week's plan becomes a shopping list, minus what's already in your kitchen, in whole packs at the one store where the whole list costs least, with a total against your weekly budget. Every price shows its store and how old it is (older than 30 days counts as an estimate). Cheaper swaps with the same protein, a cheaper store for single items, 6 months of price history and price-drop notes, all worked out by code and never applied without a yes. Until launch every price is a tagged example at a made-up store.
-- **Recipes from reels:** share a cooking reel or video to Hasad from another app, or paste its link or caption, and get a recipe you can edit, with what you have and what you need (with prices), Add to plan and Add to Shop. The creator is always credited, and **no video or caption is kept**. YouTube links fill in their title and channel; reading the spoken words of your own video is built but switched off until legal advice.
-- **Apple Health:** your weight comes in from Health, and what you log (and the weights you type) goes out to it, never written twice. A weight read from Health stays on the phone: it never reaches Hasad's online copy or AI, and changes nothing by itself.
+- **Recipes from reels:** share a cooking reel or video to Datermined from another app, or paste its link or caption, and get a recipe you can edit, with what you have and what you need (with prices), Add to plan and Add to Shop. The creator is always credited, and **no video or caption is kept**. YouTube links fill in their title and channel; reading the spoken words of your own video is built but switched off until legal advice.
+- **Apple Health:** your weight comes in from Health, and what you log (and the weights you type) goes out to it, never written twice. A weight read from Health stays on the phone: it never reaches Datermined's online copy or AI, and changes nothing by itself.
 - **Widgets:** calories left as a ring and your next meal, on the Home Screen and the Lock Screen, in both languages.
 - **A shared household:** up to six adults share the kitchen and the shopping list, joined with a one-time code that works for 48 hours. Each phone adds only the ingredients its own plan needs; everyone's targets, logs and plan stay their own.
-- **Hasad Plus (a paid tier):** one paid tier with a monthly and a yearly plan and a 7-day free trial, bought through RevenueCat. It is built and tested with RevenueCat's Test Store and test money only: no real purchase has happened. Hasad's server, not the app, decides each person's tier and limits; with no record, a person counts as free. Subscribing needs an account (adults only), and the allergy and halal filters, barcode scanning and the kitchen list stay free for good.
-- **Android:** the same app on the Android emulator, with Hasad's own Kotlin and no extra package: a share sheet that takes links and text only, Home Screen widgets, and Health Connect (weight comes in, what you log goes out, never written twice, never leaving the phone).
+- **Datermined Plus (a paid tier):** one paid tier with a monthly and a yearly plan and a 7-day free trial, bought through RevenueCat. It is built and tested with RevenueCat's Test Store and test money only: no real purchase has happened. Datermined's server, not the app, decides each person's tier and limits; with no record, a person counts as free. Subscribing needs an account (adults only), and the allergy and halal filters, barcode scanning and the kitchen list stay free for good.
+- **Android:** the same app on the Android emulator, with Datermined's own Kotlin and no extra package: a share sheet that takes links and text only, Home Screen widgets, and Health Connect (weight comes in, what you log goes out, never written twice, never leaving the phone).
 - **A web app:** runs in the browser, works signed out, keeps working offline once it is open, and sells nothing. Parts a platform lacks (such as Health or the widgets on the web) say so calmly and never block anything else.
 - **Smart targets:** targets worked out from the profile. Rebalancing after a big meal, a weekly check-in and adaptive targets all follow plain rules inside fixed safety limits.
 - **Food rules:** allergy, halal and diet filters enforced in code everywhere, with tests for every allergen.
@@ -73,7 +73,7 @@ Hasad tracks what you eat against your calorie and macro targets, knows what foo
 ## Engineering highlights
 
 ### "AI proposes, the app verifies"
-The AI never supplies a number the app trusts. It may only choose foods from the list the app sends, by key, with gram amounts. Hasad then:
+The AI never supplies a number the app trusts. It may only choose foods from the list the app sends, by key, with gram amounts. Datermined then:
 - works out every calorie and macro from its own food database (117 of 150 foods verified against USDA data, the rest marked as estimates), and every price from its own price list;
 - checks each answer against a strict format, the allowed foods, the person's allergy and halal filters, portion limits and the target tolerances, then again before saving;
 - retries a bad answer once, then falls back calmly;
@@ -94,7 +94,7 @@ During development the gateway answers from saved test answers instead of a paid
 - **Live mode:** it's written and tested with a fake. Connecting the real model is the last step before launch.
 
 ### Photos without keeping photos
-- **Cleaned on the phone:** a photo is shrunk and stripped of its hidden data (location, time, camera details) by Hasad's own code before it leaves the phone; only a tag saying which way up it is stays. The gateway refuses any photo that still carries more.
+- **Cleaned on the phone:** a photo is shrunk and stripped of its hidden data (location, time, camera details) by Datermined's own code before it leaves the phone; only a tag saying which way up it is stays. The gateway refuses any photo that still carries more.
 - **Sent once, never stored:** not on the phone, not on the server, not in the cache or the usage logs (they count tokens from the photo's size, never its bytes). A read-only check across every online table found no photo in any row.
 - **Same rules as text AI:** the AI may only name foods from the person's allowed list, with grams and a confidence level; code works out every number, and nothing is logged or added until the person confirms.
 - **Honest about accuracy:** a scoring tool measures photo estimates against weighed meals. Until launch it runs on sample answers with made-up "true" numbers, so it proves the tool, not the accuracy; the real test (100 weighed meals, within 20% of calories) runs with the live model before launch.
@@ -107,13 +107,13 @@ During development the gateway answers from saved test answers instead of a paid
 - **Money in any currency:** amounts are whole minor units with a currency code from data, so a second country is mostly new data files.
 
 ### Recipes from reels, with nothing kept
-- **Links and text only:** Hasad's own small Swift share extension accepts a link and text, never a video or a file, and hands them over through a shared folder that holds one item for at most 24 hours. YouTube's free details (the title and channel) come from one allow-listed address; Instagram, TikTok and Facebook captions are pasted.
+- **Links and text only:** Datermined's own small Swift share extension accepts a link and text, never a video or a file, and hands them over through a shared folder that holds one item for at most 24 hours. YouTube's free details (the title and channel) come from one allow-listed address; Instagram, TikTok and Facebook captions are pasted.
 - **Checked by code:** the AI may only use foods from the app's list, and code refuses a recipe whose steps copy the caption (8 English or 6 Arabic words in a row) or whose caption names none of its foods (also by emoji, Franco-Arabic spelling or a short Arabic name).
-- **Proved, not promised:** every test caption carries a made-up marker word. After the whole flow, tests and a byte-by-byte search of the simulator's app folders, plus a count of the online rows, must find it nowhere. That search caught iOS's app-switcher snapshot holding a pasted caption, so Hasad now covers its screen with its launch screen whenever it goes to the background.
+- **Proved, not promised:** every test caption carries a made-up marker word. After the whole flow, tests and a byte-by-byte search of the simulator's app folders, plus a count of the online rows, must find it nowhere. That search caught iOS's app-switcher snapshot holding a pasted caption, so Datermined now covers its screen with its launch screen whenever it goes to the background.
 - **Always credited:** each saved recipe keeps the platform, the creator's name and the link, with tracking parts removed.
 
 ### Sharing only what's shared
-- **Apple Health:** Hasad asks only to read weight and to write what it logs. Everything it writes carries a sync id, so an edit replaces the entry and nothing is written twice. A weight read from Health stays on the phone: never backed up, never sent to AI, never in logs.
+- **Apple Health:** Datermined asks only to read weight and to write what it logs. Everything it writes carries a sync id, so an edit replaces the entry and nothing is written twice. A weight read from Health stays on the phone: never backed up, never sent to AI, never in logs.
 - **Households:** members share only the kitchen and the shopping list. Each phone adds just the ingredients its plan needs, never meals or names. Every household table has row-level security for current members only, and the access-rule check covers members, outsiders, removed members and invite codes.
 - **Two phones, one list:** the later change wins for an item, with a guard so a phone whose clock runs ahead can't always win.
 
@@ -148,7 +148,7 @@ flowchart LR
 
 ## How it's built: AI-assisted engineering
 
-Hasad is a solo project built with **Claude Code**, Anthropic's AI coding agent, as my pair programmer. I own the product and the decisions; the agent writes most of the code, inside rules I set and checks that run on every change.
+Datermined is a solo project built with **Claude Code**, Anthropic's AI coding agent, as my pair programmer. I own the product and the decisions; the agent writes most of the code, inside rules I set and checks that run on every change.
 
 - **Specs first.** Each feature has a product page with its behaviour and open questions. There's a phased plan with "done when" checks, and every decision is logged with the date and the reason.
 - **Design before code.** No screen is built without an approved preview: 482 preview boards so far, covering English and Arabic, light and dark.
@@ -170,7 +170,7 @@ What this shows: turning an idea into specifications, directing an AI agent safe
 | 5 | Local prices, shopping list, budget swaps | Done |
 | 6 | Recipe import from cooking reels and videos | Done |
 | 7 | Apple Health, widgets, shared households | Done |
-| 8 | A paid tier (Hasad Plus), Android, a web app | Done |
+| 8 | A paid tier (Datermined Plus), Android, a web app | Done |
 | 9 | Launch: TestFlight, real devices, reviews, live AI, App Store and Google Play | In progress |
 | After launch | More languages, more countries with their own dishes and prices, Windows, and an Apple Watch app | Planned |
 
