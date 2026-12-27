@@ -4,7 +4,7 @@
 
 Datermined tracks what you eat against your calorie and macro targets, knows what food you already have at home, plans your week around it, and keeps an eye on what you spend. AI helps with planning and logging, but the app itself checks every number the AI suggests. It starts with English and Arabic, and with Egyptian dishes and prices; more languages and more countries' dishes come after launch.
 
-> **Status:** in development, iOS first. Phases 0 to 8 of a 9-phase plan are done; Phase 9 (Launch) is in progress: its plan was added on 20 December 2026 and the work starts next. Everything so far was built and tested on simulators, an emulator and a browser, with sample AI answers and test money only. The code is in a private repository; I'm glad to give interviewers read access or walk through it on a call ([contact](#contact)).
+> **Status:** in development, iOS first. Phases 0 to 8 of a 9-phase plan are done; Phase 9 (Launch) is in progress: its plan was added on 20 December 2026. Everything so far was built and tested on simulators, an emulator and a browser, with test money only; real AI has been connected and measured on test data only, and is switched off until testing on a real phone. The code is in a private repository; I'm glad to give interviewers read access or walk through it on a call ([contact](#contact)).
 
 <table>
   <tr>
@@ -42,9 +42,9 @@ Datermined tracks what you eat against your calorie and macro targets, knows wha
 | Platform | Flutter (iOS first; an Android app, tested on the emulator, and a web app, tested in the browser, are built; Windows after launch; all from the same codebase) |
 | Backend | Supabase: Postgres with row-level security, auth, and a TypeScript (Deno) edge function as the AI gateway |
 | Local data | Drift (SQLite), offline first; the account is optional and only adds backup and sync |
-| Languages | English and Arabic so far (2,041 strings in each; every screen mirrors right to left in Arabic), built so a new language is mostly a new translation file; light and dark themes |
+| Languages | English and Arabic so far (2,040 strings in each; every screen mirrors right to left in Arabic), built so a new language is mostly a new translation file; light and dark themes |
 | Countries | Egypt first: its home dishes, and money in Egyptian pounds. Every amount is stored with its currency, from data, so more countries and their dishes can follow after launch |
-| Tests | 5,279 Flutter tests, 278 gateway tests and a 634-check access-rule test (0 problems), run in CI on every code push |
+| Tests | 5,387 Flutter tests, 322 gateway tests and a 637-check access-rule test (0 problems), run in CI on every push that changes code |
 | Pace | 634 commits from 15 Oct to 20 Dec 2026, in phases with written "done when" checks |
 
 ## What it does (built so far)
@@ -68,7 +68,7 @@ Datermined tracks what you eat against your calorie and macro targets, knows wha
 - **Nutrients:** a fibre card and gentle iron and calcium notes.
 - **Ramadan fasting mode:** suhoor and iftar planning. It's built but switched off until launch.
 
-**Next:** launch (Phase 9, in progress): Apple and Google accounts, testing on real phones, outside testers, real AI and publishing. Real purchases, real phones, real AI and the stores all come in Phase 9; none of it exists yet. Windows and an Apple Watch app come after launch.
+**Next:** launch (Phase 9, in progress): Apple and Google accounts, testing on real phones, outside testers, real AI and publishing. Real purchases, real phones and the stores all come in Phase 9; none of them exists yet. Real AI is connected and measured, but not open to anyone yet. Windows and an Apple Watch app come after launch.
 
 ## Engineering highlights
 
@@ -83,7 +83,7 @@ The AI never supplies a number the app trusts. It may only choose foods from the
 - **Gateway duties:** every AI request goes through a Supabase edge function. It checks sign-in and age (adults only), applies per-person daily limits (counted in Egypt time), answers repeats from a 10-minute cache, and has an off switch.
 - **Logs keep cost, not content:** usage rows record the feature, tokens and estimated cost, never what people typed.
 - **Prompts as versioned files:** prompts are versioned files on the server, and answers use structured output.
-- **No API key ships in the app:** a build check proves that only the two public values are inside the app.
+- **No API key ships in the app:** a build check proves that only the app's public values are inside the app.
 
 ### Built in sample mode, on purpose
 During development the gateway answers from saved test answers instead of a paid model:
@@ -91,7 +91,7 @@ During development the gateway answers from saved test answers instead of a paid
 - **Wrong-answer sets:** they prove each check catches its mistake.
 - **Cost estimate tool:** compares models against a $2 a month ceiling per person.
 - **Samples never leak:** sample answers are tagged on screen and can never reach a release build (enforced by a test and a build check).
-- **Live mode:** it's written and tested with a fake. Connecting the real model is the last step before launch.
+- **Live mode:** connected and measured in December 2026 on test data only (Claude Haiku 5.5, and Sonnet 5.6 for a person's first plans of the week), then switched off until testing on a real phone. It opens to other people only after the privacy policy is published.
 
 ### Photos without keeping photos
 - **Cleaned on the phone:** a photo is shrunk and stripped of its hidden data (location, time, camera details) by Datermined's own code before it leaves the phone; only a tag saying which way up it is stays. The gateway refuses any photo that still carries more.
@@ -124,7 +124,7 @@ During development the gateway answers from saved test answers instead of a paid
 - **Access rules:** every online table has row-level security, and an automated check signs in as two test accounts to prove neither can reach the other's rows.
 
 ### Built for many languages and countries
-- **Languages:** no text is hard-coded. Every text goes through translation files, English and Arabic so far (2,041 strings each), and layouts use start and end, so right-to-left languages are a full mirror. A new language is mostly a new file.
+- **Languages:** no text is hard-coded. Every text goes through translation files, English and Arabic so far (2,040 strings each), and layouts use start and end, so right-to-left languages are a full mirror. A new language is mostly a new file.
 - **Countries:** the food list and its dishes come from data files, not code, and the country is a setting. Egypt is the first; a project rule keeps the currency, prices and dish list replaceable, so more countries can follow.
 - **Design system:** colours, type and spacing come only from design tokens.
 - **Accessibility:** tests check tap targets of at least 44 px, text scaling up to 2x and right-to-left layout across the app's screens.
@@ -142,7 +142,7 @@ flowchart LR
   Remote --> Auth["Supabase Auth"]
   Remote --> DB[("Postgres<br/>row-level security")]
   Remote --> GW["AI gateway<br/>(edge function)"]
-  GW --> Claude["Claude API<br/>(connected at launch)"]
+  GW --> Claude["Claude API<br/>(off until launch testing)"]
   Remote --> OFF["Open Food Facts"]
 ```
 
@@ -152,9 +152,9 @@ Datermined is a solo project built with **Claude Code**, Anthropic's AI coding a
 
 - **Specs first.** Each feature has a product page with its behaviour and open questions. There's a phased plan with "done when" checks, and every decision is logged with the date and the reason.
 - **Design before code.** No screen is built without an approved preview: 482 preview boards so far, covering English and Arabic, light and dark.
-- **Guardrails as code.** A project rules file sets 24 hard rules, for example: design tokens only, no hard-coded text, every paid feature behind an entitlements check, platform code behind interfaces, and AI numbers checked by code. Tests and import-boundary checks enforce them, and CI runs format, analyze and all tests on every push.
+- **Guardrails as code.** A project rules file sets 24 hard rules, for example: design tokens only, no hard-coded text, every paid feature behind an entitlements check, platform code behind interfaces, and AI numbers checked by code. Tests and import-boundary checks enforce them, and CI runs format, analyze and all tests on every push that changes code.
 - **Small, verified slices.** Each phase is cut into slices. The cycle per slice is preview, approval, build, tests, commit and push, then a hand-over note. A coordinating agent session plans each phase and starts a separate session per slice, so work stays focused and reviewable.
-- **Human decisions.** Scope, trade-offs, privacy choices, limits and cost ceilings are mine, made from options with written recommendations. For example: no paid AI during development, photos never stored, and a $2 a month AI ceiling per person.
+- **Human decisions.** Scope, trade-offs, privacy choices, limits and cost ceilings are mine, made from options with written recommendations. For example: no paid AI until the launch phase, photos never stored, and a $2 a month AI ceiling per person.
 
 What this shows: turning an idea into specifications, directing an AI agent safely and productively, and keeping quality, security and privacy measurable at speed.
 
